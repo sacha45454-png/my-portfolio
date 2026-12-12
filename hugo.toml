@@ -1,0 +1,26 @@
+baseURL = "https://sacha45454-png.github.io/my-portfolio/"
+languageCode = "ru-ru"
+title = "Портфолио Александра Кожевникова"
+theme = "PaperMod"
+
+[params]
+  author = "Александр Кожевников"
+  description = "Мое учебное портфолио"
+  # Требование преподавателя: копирайт!
+  copyright = "© 2026 Александр Кожевников"
+
+[params.homeInfoParams]
+  Title = "Привет, я Александр!"
+  Content = "Студент направления ИТ. Здесь я собираю свои лабораторные работы и проекты по базам данных и веб-разработке."
+
+[[menu.main]]
+  identifier = "about"
+  name = "Обо мне"
+  url = "/about/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "projects"
+  name = "Проекты"
+  url = "/projects/"
+  weight = 20
