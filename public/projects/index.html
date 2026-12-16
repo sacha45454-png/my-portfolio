@@ -1,235 +1,31 @@
-<!DOCTYPE html>
-<html lang="en" dir="auto" data-theme="auto">
+<!doctype html><html lang=en dir=auto data-theme=auto><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><meta name=robots content="index, follow"><title>Мои проекты | Портфолио Александра Кожевникова</title><meta name=keywords content><meta name=description content="На этой странице собраны учебные и практические проекты, выполненные в рамках изучения веб-технологий, баз данных и облачных сервисов.
+1. Веб-портфолио на Hugo
+Стек: Hugo, тема PaperMod, GitHub Actions, GitHub Pages.
+Статический сайт-портфолио, который автоматически собирается и публикуется при каждом изменении в репозитории. В проекте настроены:
 
-<head><script src="/my-portfolio/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=my-portfolio/livereload" data-no-instant defer></script><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="noindex, nofollow">
-<title>Мои проекты | Портфолио Александра Кожевникова</title>
-<meta name="keywords" content="">
-<meta name="description" content="Здесь собраны мои выполненные работы:">
-<meta name="author" content="Александр Кожевников">
-<link rel="canonical" href="http://localhost:1313/my-portfolio/projects/">
-<link crossorigin="anonymous" href="/my-portfolio/assets/css/stylesheet.68e6a86280b3f6bdd5c6af2f23dea1007fc022597d78d46786b8d0385b064f9f.css" integrity="sha256-aOaoYoCz9r3Vxq8vI96hAH/AIll9eNRnhrjQOFsGT58=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/my-portfolio/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/my-portfolio/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/my-portfolio/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/my-portfolio/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/my-portfolio/safari-pinned-tab.svg">
-<meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="en" href="http://localhost:1313/my-portfolio/projects/">
-<noscript>
-    <style>
-        #theme-toggle,
-        .top-link {
-            display: none;
-        }
+генерация статических страниц с помощью Hugo;
+оформление на теме PaperMod;
+автоматическая сборка и публикация через GitHub Actions;
+размещение сайта на GitHub Pages.
 
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --code-block-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-                color-scheme: dark;
-            }
+Ссылки:
 
-            .list {
-                background: var(--theme);
-            }
+Репозиторий: github.com/sacha45454-png/my-portfolio
+Сайт: sacha45454-png.github.io/my-portfolio
 
-            .toc {
-                background: var(--entry);
-            }
-        }
-
-    </style>
-</noscript>
-<script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.querySelector("html").dataset.theme = 'dark';
-    } else if (localStorage.getItem("pref-theme") === "light") {
-       document.querySelector("html").dataset.theme = 'light';
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.querySelector("html").dataset.theme = 'dark';
-    } else {
-        document.querySelector("html").dataset.theme = 'light';
-    }
-
-</script>
-</head>
-<body id="top">
-    <header class="header">
-    <nav class="header-nav">
-        <div class="logo">
-            <a href="http://localhost:1313/my-portfolio/" accesskey="h" title="Портфолио Александра Кожевникова (Alt + H)">Портфолио Александра Кожевникова</a>
-            <div class="logo-switches">
-                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
-                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                </button>
-            </div>
-        </div>
-        <ul id="menu" class="menu">
-            <li>
-                <a href="http://localhost:1313/my-portfolio/about/" title="Обо мне">
-                    <span>Обо мне</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/my-portfolio/projects/" title="Проекты">
-                    <span class="active">Проекты</span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-</header>
-<main class="main">
-
-<article class="post-single">
-  <header class="post-header">
-    
-    <h1 class="post-title entry-hint-parent">
-      Мои проекты
-    </h1>
-    <div class="post-meta">
-
-<span>Александр Кожевников</span>
-
-</div>
-  </header> 
-  <div class="post-content md-content"><p>Здесь собраны мои выполненные работы:</p>
-
-
-  </div>
-
-  <footer class="post-footer">
-    <ul class="post-tags">
-    </ul>
-  </footer>
-</article>
-    </main>
-    
-<footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/my-portfolio/">Портфолио Александра Кожевникова</a></span> · 
-
-    
-    
-    <span>
-        Powered by
-        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
-        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
-    </span>
-</footer>
-<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
-        <polyline points="17 11 12 6 7 11"></polyline>
-        <polyline points="17 18 12 13 7 18"></polyline>
-    </svg>
-</a>
-
-<script>
-    let menu = document.getElementById('menu');
-    if (menu) {
-        
-        const scrollPosition = localStorage.getItem("menu-scroll-position");
-        if (scrollPosition) {
-            menu.scrollLeft = parseInt(scrollPosition, 10);
-        }
-        
-        
-        let menuScrollTimeout;
-        menu.addEventListener("scroll", function () {
-            clearTimeout(menuScrollTimeout);
-            menuScrollTimeout = setTimeout(function () {
-                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-            }, 150);
-        }, { passive: true });
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener("click", function (e) {
-            e.preventDefault();
-            var id = this.getAttribute("href").substr(1);
-            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
-            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                target.scrollIntoView({
-                    behavior: "smooth"
-                });
-            } else {
-                target.scrollIntoView();
-            }
-            
-            
-            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
-                target.setAttribute("tabindex", "-1");
-            }
-            target.focus({ preventScroll: true });
-            if (id === "top") {
-                history.replaceState(null, null, " ");
-            } else {
-                history.pushState(null, null, `#${id}`);
-            }
-        });
-    });
-
-</script>
-<script>
-    var toplink = document.getElementById("top-link");
-    var scrollTicking = false;
-    
-    window.addEventListener("scroll", function () {
-        if (scrollTicking) {
-            return;
-        }
-        scrollTicking = true;
-        requestAnimationFrame(function () {
-            const scrollThreshold = window.innerHeight;
-            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
-            toplink.classList.toggle("hidden", !shown);
-            scrollTicking = false;
-        });
-    }, { passive: true });
-
-</script>
-<script>
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-        const html = document.querySelector("html");
-        if (html.dataset.theme === "dark") {
-            html.dataset.theme = 'light';
-            localStorage.setItem("pref-theme", 'light');
-        } else {
-            html.dataset.theme = 'dark';
-            localStorage.setItem("pref-theme", 'dark');
-        }
-    })
-
-</script>
-</body>
-
-</html>
+2. Серверное веб-приложение в Yandex Cloud
+Стек: Python, Node.js, Yandex Cloud Functions, API Gateway, MongoDB."><meta name=author content="Александр Кожевников"><link rel=canonical href=https://sacha45454-png.github.io/my-portfolio/projects/><link crossorigin=anonymous href=/my-portfolio/assets/css/stylesheet.68e6a86280b3f6bdd5c6af2f23dea1007fc022597d78d46786b8d0385b064f9f.css integrity="sha256-aOaoYoCz9r3Vxq8vI96hAH/AIll9eNRnhrjQOFsGT58=" rel="preload stylesheet" as=style><link rel=icon href=https://sacha45454-png.github.io/my-portfolio/favicon.ico><link rel=icon type=image/png sizes=16x16 href=https://sacha45454-png.github.io/my-portfolio/favicon-16x16.png><link rel=icon type=image/png sizes=32x32 href=https://sacha45454-png.github.io/my-portfolio/favicon-32x32.png><link rel=apple-touch-icon href=https://sacha45454-png.github.io/my-portfolio/apple-touch-icon.png><link rel=mask-icon href=https://sacha45454-png.github.io/my-portfolio/safari-pinned-tab.svg><meta name=theme-color content="#2e2e33"><meta name=msapplication-TileColor content="#2e2e33"><link rel=alternate hreflang=en href=https://sacha45454-png.github.io/my-portfolio/projects/><noscript><style>#theme-toggle,.top-link{display:none}</style><style>@media(prefers-color-scheme:dark){:root{--theme:rgb(29,30,32);--entry:rgb(46,46,51);--primary:rgb(218,218,219);--secondary:rgb(155,156,157);--tertiary:rgb(65,66,68);--content:rgb(196,196,197);--code-block-bg:rgb(46,46,51);--code-bg:rgb(55,56,62);--border:rgb(51,51,51);color-scheme:dark}.list{background:var(--theme)}.toc{background:var(--entry)}}</style></noscript><script>localStorage.getItem("pref-theme")==="dark"?document.querySelector("html").dataset.theme="dark":localStorage.getItem("pref-theme")==="light"?document.querySelector("html").dataset.theme="light":window.matchMedia("(prefers-color-scheme: dark)").matches?document.querySelector("html").dataset.theme="dark":document.querySelector("html").dataset.theme="light"</script><meta property="og:url" content="https://sacha45454-png.github.io/my-portfolio/projects/"><meta property="og:site_name" content="Портфолио Александра Кожевникова"><meta property="og:title" content="Мои проекты"><meta property="og:description" content="На этой странице собраны учебные и практические проекты, выполненные в рамках изучения веб-технологий, баз данных и облачных сервисов.
+1. Веб-портфолио на Hugo Стек: Hugo, тема PaperMod, GitHub Actions, GitHub Pages.
+Статический сайт-портфолио, который автоматически собирается и публикуется при каждом изменении в репозитории. В проекте настроены:
+генерация статических страниц с помощью Hugo; оформление на теме PaperMod; автоматическая сборка и публикация через GitHub Actions; размещение сайта на GitHub Pages. Ссылки:
+Репозиторий: github.com/sacha45454-png/my-portfolio Сайт: sacha45454-png.github.io/my-portfolio 2. Серверное веб-приложение в Yandex Cloud Стек: Python, Node.js, Yandex Cloud Functions, API Gateway, MongoDB."><meta property="og:locale" content="ru_ru"><meta property="og:type" content="article"><meta name=twitter:card content="summary"><meta name=twitter:title content="Мои проекты"><meta name=twitter:description content="На этой странице собраны учебные и практические проекты, выполненные в рамках изучения веб-технологий, баз данных и облачных сервисов.
+1. Веб-портфолио на Hugo Стек: Hugo, тема PaperMod, GitHub Actions, GitHub Pages.
+Статический сайт-портфолио, который автоматически собирается и публикуется при каждом изменении в репозитории. В проекте настроены:
+генерация статических страниц с помощью Hugo; оформление на теме PaperMod; автоматическая сборка и публикация через GitHub Actions; размещение сайта на GitHub Pages. Ссылки:
+Репозиторий: github.com/sacha45454-png/my-portfolio Сайт: sacha45454-png.github.io/my-portfolio 2. Серверное веб-приложение в Yandex Cloud Стек: Python, Node.js, Yandex Cloud Functions, API Gateway, MongoDB."><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Мои проекты","item":"https://sacha45454-png.github.io/my-portfolio/projects/"}]}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","headline":"Мои проекты","name":"Мои проекты","description":"На этой странице собраны учебные и практические проекты, выполненные в рамках изучения веб-технологий, баз данных и облачных сервисов.\n1. Веб-портфолио на Hugo Стек: Hugo, тема PaperMod, GitHub Actions, GitHub Pages.\nСтатический сайт-портфолио, который автоматически собирается и публикуется при каждом изменении в репозитории. В проекте настроены:\nгенерация статических страниц с помощью Hugo; оформление на теме PaperMod; автоматическая сборка и публикация через GitHub Actions; размещение сайта на GitHub Pages. Ссылки:\nРепозиторий: github.com/sacha45454-png/my-portfolio Сайт: sacha45454-png.github.io/my-portfolio 2. Серверное веб-приложение в Yandex Cloud Стек: Python, Node.js, Yandex Cloud Functions, API Gateway, MongoDB.\n","keywords":[],"articleBody":"На этой странице собраны учебные и практические проекты, выполненные в рамках изучения веб-технологий, баз данных и облачных сервисов.\n1. Веб-портфолио на Hugo Стек: Hugo, тема PaperMod, GitHub Actions, GitHub Pages.\nСтатический сайт-портфолио, который автоматически собирается и публикуется при каждом изменении в репозитории. В проекте настроены:\nгенерация статических страниц с помощью Hugo; оформление на теме PaperMod; автоматическая сборка и публикация через GitHub Actions; размещение сайта на GitHub Pages. Ссылки:\nРепозиторий: github.com/sacha45454-png/my-portfolio Сайт: sacha45454-png.github.io/my-portfolio 2. Серверное веб-приложение в Yandex Cloud Стек: Python, Node.js, Yandex Cloud Functions, API Gateway, MongoDB.\nУчебное серверное приложение, развёрнутое в Yandex Cloud. В нём реализованы отдельные маршруты для разных задач:\n/login — возвращает идентификатор студента; /makeimage — генерирует PNG-изображение заданного размера; /makecolor — создаёт PNG заданного размера, полностью заполненный выбранным цветом; /zipper — принимает файл и возвращает его gzip-архив; /insert — добавляет запись пользователя в коллекцию MongoDB. Демо: d5dsnvf6pg7mt898e4uk.ccx97b51.apigw.yandexcloud.net\n3. Автоматическое развёртывание сайта В репозитории портфолио настроен workflow GitHub Actions .github/workflows/hugo.yaml. Он выполняет:\nполучение исходников репозитория вместе с темой оформления; установку Hugo extended версии 0.171.2; сборку сайта командой hugo --minify; загрузку собранного сайта и публикацию на GitHub Pages. Благодаря этому сайт обновляется автоматически после каждого push в ветку main.\n4. Учебные задания по JavaScript и базам данных В рамках курсов также выполнены задания по:\nбазовым математическим операциям в JavaScript; работе с DOM и браузерными событиями; алгоритмам кодирования и работе со строками; написанию SQL-запросов и операциям с данными в MongoDB; созданию и документированию собственных веб-страниц. © 2026 Александр Кожевников\n","wordCount":"240","inLanguage":"en","datePublished":"0001-01-01T00:00:00Z","dateModified":"0001-01-01T00:00:00Z","author":{"@type":"Person","name":"Александр Кожевников"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://sacha45454-png.github.io/my-portfolio/projects/"},"publisher":{"@type":"Organization","name":"Портфолио Александра Кожевникова","logo":{"@type":"ImageObject","url":"https://sacha45454-png.github.io/my-portfolio/favicon.ico"}}}</script></head><body id=top><header class=header><nav class=header-nav><div class=logo><a href=https://sacha45454-png.github.io/my-portfolio/ accesskey=h title="Портфолио Александра Кожевникова (Alt + H)">Портфолио Александра Кожевникова</a><div class=logo-switches><button id=theme-toggle class=theme-toggle accesskey=t title="(Alt + T)" aria-label="Toggle theme">
+<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button></div></div><ul id=menu class=menu><li><a href=https://sacha45454-png.github.io/my-portfolio/about/ title="Обо мне"><span>Обо мне</span></a></li><li><a href=https://sacha45454-png.github.io/my-portfolio/projects/ title=Проекты><span class=active>Проекты</span></a></li></ul></nav></header><main class=main><article class=post-single><header class=post-header><h1 class="post-title entry-hint-parent">Мои проекты</h1><div class=post-meta><span>Александр Кожевников</span></div></header><div class="post-content md-content"><p>На этой странице собраны учебные и практические проекты, выполненные в рамках изучения веб-технологий, баз данных и облачных сервисов.</p><h2 id=1-веб-портфолио-на-hugo>1. Веб-портфолио на Hugo<a hidden class=anchor aria-hidden=true href=#1-веб-портфолио-на-hugo>#</a></h2><p><strong>Стек:</strong> Hugo, тема PaperMod, GitHub Actions, GitHub Pages.</p><p>Статический сайт-портфолио, который автоматически собирается и публикуется при каждом изменении в репозитории. В проекте настроены:</p><ul><li>генерация статических страниц с помощью Hugo;</li><li>оформление на теме PaperMod;</li><li>автоматическая сборка и публикация через GitHub Actions;</li><li>размещение сайта на GitHub Pages.</li></ul><p><strong>Ссылки:</strong></p><ul><li>Репозиторий: <a href=https://github.com/sacha45454-png/my-portfolio>github.com/sacha45454-png/my-portfolio</a></li><li>Сайт: <a href=https://sacha45454-png.github.io/my-portfolio/>sacha45454-png.github.io/my-portfolio</a></li></ul><h2 id=2-серверное-веб-приложение-в-yandex-cloud>2. Серверное веб-приложение в Yandex Cloud<a hidden class=anchor aria-hidden=true href=#2-серверное-веб-приложение-в-yandex-cloud>#</a></h2><p><strong>Стек:</strong> Python, Node.js, Yandex Cloud Functions, API Gateway, MongoDB.</p><p>Учебное серверное приложение, развёрнутое в Yandex Cloud. В нём реализованы отдельные маршруты для разных задач:</p><ul><li><code>/login</code> — возвращает идентификатор студента;</li><li><code>/makeimage</code> — генерирует PNG-изображение заданного размера;</li><li><code>/makecolor</code> — создаёт PNG заданного размера, полностью заполненный выбранным цветом;</li><li><code>/zipper</code> — принимает файл и возвращает его gzip-архив;</li><li><code>/insert</code> — добавляет запись пользователя в коллекцию MongoDB.</li></ul><p><strong>Демо:</strong> <a href=https://d5dsnvf6pg7mt898e4uk.ccx97b51.apigw.yandexcloud.net/>d5dsnvf6pg7mt898e4uk.ccx97b51.apigw.yandexcloud.net</a></p><h2 id=3-автоматическое-развёртывание-сайта>3. Автоматическое развёртывание сайта<a hidden class=anchor aria-hidden=true href=#3-автоматическое-развёртывание-сайта>#</a></h2><p>В репозитории портфолио настроен workflow GitHub Actions <code>.github/workflows/hugo.yaml</code>. Он выполняет:</p><ol><li>получение исходников репозитория вместе с темой оформления;</li><li>установку Hugo extended версии 0.171.2;</li><li>сборку сайта командой <code>hugo --minify</code>;</li><li>загрузку собранного сайта и публикацию на GitHub Pages.</li></ol><p>Благодаря этому сайт обновляется автоматически после каждого push в ветку <code>main</code>.</p><h2 id=4-учебные-задания-по-javascript-и-базам-данных>4. Учебные задания по JavaScript и базам данных<a hidden class=anchor aria-hidden=true href=#4-учебные-задания-по-javascript-и-базам-данных>#</a></h2><p>В рамках курсов также выполнены задания по:</p><ul><li>базовым математическим операциям в JavaScript;</li><li>работе с DOM и браузерными событиями;</li><li>алгоритмам кодирования и работе со строками;</li><li>написанию SQL-запросов и операциям с данными в MongoDB;</li><li>созданию и документированию собственных веб-страниц.</li></ul><hr><p>© 2026 Александр Кожевников</p></div><footer class=post-footer><ul class=post-tags></ul></footer></article></main><footer class=footer><span>&copy; 2026 <a href=https://sacha45454-png.github.io/my-portfolio/>Портфолио Александра Кожевникова</a></span> ·
+<span>Powered by
+<a href="https://gohugo.io/?utm_source=papermod" rel=noopener target=_blank>Hugo</a> &
+<a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a></span></footer><a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+</a><script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10));let t;menu.addEventListener("scroll",function(){clearTimeout(t),t=setTimeout(function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)},150)},{passive:!0})}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var n=this.getAttribute("href").substr(1);const t=document.querySelector(`[id='${decodeURIComponent(n)}']`);window.matchMedia("(prefers-reduced-motion: reduce)").matches?t.scrollIntoView():t.scrollIntoView({behavior:"smooth"}),t.tabIndex<0&&!t.hasAttribute("tabindex")&&t.setAttribute("tabindex","-1"),t.focus({preventScroll:!0}),n==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${n}`)})})</script><script>var toplink=document.getElementById("top-link"),scrollTicking=!1;window.addEventListener("scroll",function(){if(scrollTicking)return;scrollTicking=!0,requestAnimationFrame(function(){const e=window.innerHeight,t=document.body.scrollTop>e||document.documentElement.scrollTop>e;toplink.classList.toggle("hidden",!t),scrollTicking=!1})},{passive:!0})</script><script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script></body></html>

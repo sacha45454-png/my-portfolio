@@ -1,26 +1,64 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
-  <channel>
-    <title>Портфолио Александра Кожевникова</title>
-    <link>http://localhost:1313/my-portfolio/</link>
-    <description>Recent content on Портфолио Александра Кожевникова</description>
-    <generator>Hugo</generator>
-    <language>ru-ru</language>
-    <atom:link href="http://localhost:1313/my-portfolio/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Мои проекты</title>
-      <link>http://localhost:1313/my-portfolio/projects/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/my-portfolio/projects/</guid>
-      <description>&lt;p&gt;Здесь собраны мои выполненные работы:&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Обо мне</title>
-      <link>http://localhost:1313/my-portfolio/about/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/my-portfolio/about/</guid>
-      <description>&lt;p&gt;Привет! Меня зовут Александр Кожевников. Я студент, изучаю базы данных, SQL и веб-разработку.
-В этом портфолио я буду выкладывать свои лабораторные работы и проекты.&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Портфолио Александра Кожевникова</title><link>https://sacha45454-png.github.io/my-portfolio/</link><description>Recent content on Портфолио Александра Кожевникова</description><generator>Hugo</generator><language>ru-ru</language><atom:link href="https://sacha45454-png.github.io/my-portfolio/index.xml" rel="self" type="application/rss+xml"/><item><title>Мои проекты</title><link>https://sacha45454-png.github.io/my-portfolio/projects/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sacha45454-png.github.io/my-portfolio/projects/</guid><description>&lt;p&gt;На этой странице собраны учебные и практические проекты, выполненные в рамках изучения веб-технологий, баз данных и облачных сервисов.&lt;/p&gt;
+&lt;h2 id="1-веб-портфолио-на-hugo"&gt;1. Веб-портфолио на Hugo&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Стек:&lt;/strong&gt; Hugo, тема PaperMod, GitHub Actions, GitHub Pages.&lt;/p&gt;
+&lt;p&gt;Статический сайт-портфолио, который автоматически собирается и публикуется при каждом изменении в репозитории. В проекте настроены:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;генерация статических страниц с помощью Hugo;&lt;/li&gt;
+&lt;li&gt;оформление на теме PaperMod;&lt;/li&gt;
+&lt;li&gt;автоматическая сборка и публикация через GitHub Actions;&lt;/li&gt;
+&lt;li&gt;размещение сайта на GitHub Pages.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Ссылки:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Репозиторий: &lt;a href="https://github.com/sacha45454-png/my-portfolio"&gt;github.com/sacha45454-png/my-portfolio&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Сайт: &lt;a href="https://sacha45454-png.github.io/my-portfolio/"&gt;sacha45454-png.github.io/my-portfolio&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-серверное-веб-приложение-в-yandex-cloud"&gt;2. Серверное веб-приложение в Yandex Cloud&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Стек:&lt;/strong&gt; Python, Node.js, Yandex Cloud Functions, API Gateway, MongoDB.&lt;/p&gt;</description></item><item><title>Обо мне</title><link>https://sacha45454-png.github.io/my-portfolio/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sacha45454-png.github.io/my-portfolio/about/</guid><description>&lt;p&gt;Привет! Меня зовут &lt;strong&gt;Александр Кожевников&lt;/strong&gt;. Я студент направления «Информационные технологии», изучаю базы данных, SQL, серверную и веб-разработку.&lt;/p&gt;
+&lt;h2 id="чем-я-занимаюсь"&gt;Чем я занимаюсь&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;изучаю современные веб-технологии: HTML, CSS, JavaScript, Node.js и Python;&lt;/li&gt;
+&lt;li&gt;осваиваю работу с базами данных: SQL и MongoDB;&lt;/li&gt;
+&lt;li&gt;выполняю лабораторные и практические работы по веб-разработке, развёртыванию сайтов и облачным сервисам;&lt;/li&gt;
+&lt;li&gt;собираю выполненные проекты в этом портфолио.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="навыки-и-инструменты"&gt;Навыки и инструменты&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Направление&lt;/th&gt;
+&lt;th&gt;Технологии и инструменты&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Веб-разработка&lt;/td&gt;
+&lt;td&gt;HTML, CSS, JavaScript, Node.js, Python&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Базы данных&lt;/td&gt;
+&lt;td&gt;SQL, MongoDB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Развёртывание&lt;/td&gt;
+&lt;td&gt;Git, GitHub, GitHub Actions, GitHub Pages, Hugo&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Облачные технологии&lt;/td&gt;
+&lt;td&gt;Yandex Cloud Functions, API Gateway&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="цели"&gt;Цели&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;развиваться в направлении веб-разработки и работы с данными;&lt;/li&gt;
+&lt;li&gt;пополнять портфолио учебными и практическими проектами;&lt;/li&gt;
+&lt;li&gt;улучшать навыки командной работы с Git и автоматизации развёртывания.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="контакты"&gt;Контакты&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;GitHub: &lt;a href="https://github.com/sacha45454-png"&gt;sacha45454-png&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Репозиторий портфолио: &lt;a href="https://github.com/sacha45454-png/my-portfolio"&gt;sacha45454-png/my-portfolio&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;© 2026 Александр Кожевников&lt;/p&gt;</description></item></channel></rss>
