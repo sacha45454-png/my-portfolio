@@ -3,9 +3,25 @@ title: "Проекты"
 layout: "single"
 ---
 
-Здесь собраны мои проекты по Python backend: микросервисы, асинхронные сервисы, работа с базами данных, Docker и CI.
+Здесь собраны мои проекты по Python backend: микросервисы, асинхронные сервисы, работа с PostgreSQL и Redis, Docker и CI.
 
-## 1. SagaShop — оркестрированная Saga для оформления заказа
+## 1. Currency Tracker API — курсы валют ЦБ РФ
+
+**Стек:** Python 3.11–3.13, FastAPI, PostgreSQL 16, SQLAlchemy 2.0 (async, asyncpg), Alembic, PyJWT, Argon2, httpx, Docker Compose, pytest, ruff, GitHub Actions
+
+Асинхронный REST API для отслеживания курсов валют ЦБ РФ. Пользователь регистрируется, входит по JWT, синхронизирует актуальные курсы из XML-ленты Центробанка и подписывается на нужные валюты.
+
+- регистрация и вход через OAuth2 Password Flow, хеширование паролей Argon2, защита эндпоинтов JWT;
+- схема БД `users`, `currencies`, `subscriptions` и миграции Alembic с каскадным удалением;
+- парсинг XML ЦБ РФ с валютой-номиналом: для `UZS` (10 000) возвращается курс за одну единицу;
+- обработка ошибок внешнего API (`502`), валидация через Pydantic v2;
+- 50 тестов (pytest + pytest-asyncio), CI на Python 3.11, 3.12 и 3.13 с PostgreSQL 16, `alembic check` и Docker Compose smoke-тестом.
+
+**Ссылки:**
+
+- Репозиторий: [github.com/sacha45454-png/currency-tracker-api](https://github.com/sacha45454-png/currency-tracker-api)
+
+## 2. SagaShop — оркестрированная Saga для оформления заказа
 
 **Стек:** Python 3.11, FastAPI, Pydantic, httpx, SQLite, Docker Compose, pytest, GitHub Actions
 
@@ -19,7 +35,7 @@ layout: "single"
 
 - Репозиторий: [github.com/sacha45454-png/saga-shop](https://github.com/sacha45454-png/saga-shop)
 
-## 2. gRPC-микросервисы: Recommendations и Marketplace
+## 3. gRPC-микросервисы: Recommendations и Marketplace
 
 **Стек:** Python, gRPC, Protobuf, FastAPI, `grpc.aio`, Docker Compose, pytest, GitHub Actions
 
@@ -34,7 +50,7 @@ layout: "single"
 
 - Репозиторий: [github.com/sacha45454-png/grpc-microservices](https://github.com/sacha45454-png/grpc-microservices)
 
-## 3. URL Shortener на FastAPI и Redis
+## 4. URL Shortener на FastAPI и Redis
 
 **Стек:** Python 3.11, FastAPI, Pydantic, Redis (asyncio), uv, pytest, Docker Compose, GitHub Actions
 
@@ -47,7 +63,7 @@ layout: "single"
 
 - Репозиторий: [github.com/sacha45454-png/redis-url-shortener](https://github.com/sacha45454-png/redis-url-shortener)
 
-## 4. openweather-client — Python-клиент OpenWeather API
+## 5. openweather-client — Python-клиент OpenWeather API
 
 **Стек:** Python, requests, dataclasses, pytest, setuptools, GitHub Actions, TestPyPI
 
@@ -61,7 +77,7 @@ layout: "single"
 - Репозиторий: [github.com/sacha45454-png/openweather-client](https://github.com/sacha45454-png/openweather-client)
 - Пакет на TestPyPI: [test.pypi.org/project/kozh-openweather](https://test.pypi.org/project/kozh-openweather/)
 
-## 5. Портфолио на Hugo
+## 6. Портфолио на Hugo
 
 **Стек:** Hugo, тема PaperMod, GitHub Actions, GitHub Pages
 
