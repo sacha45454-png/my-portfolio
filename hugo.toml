@@ -23,3 +23,9 @@ theme = "PaperMod"
   name = "Проекты"
   url = "/projects/"
   weight = 20
+
+[[menu.main]]
+  identifier = "labs"
+  name = "Учебные работы"
+  url = "/labs/"
+  weight = 30
