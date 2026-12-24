@@ -1,60 +1,76 @@
 ---
-title: "Мои проекты"
+title: "Проекты"
 layout: "single"
 ---
 
-На этой странице собраны учебные и практические проекты, выполненные в рамках изучения веб-технологий, баз данных и облачных сервисов.
+Здесь собраны мои проекты по Python backend: микросервисы, асинхронные сервисы, работа с базами данных, Docker и CI.
 
-## 1. Веб-портфолио на Hugo
+## 1. SagaShop — оркестрированная Saga для оформления заказа
 
-**Стек:** Hugo, тема PaperMod, GitHub Actions, GitHub Pages.
+**Стек:** Python 3.11, FastAPI, Pydantic, httpx, SQLite, Docker Compose, pytest, GitHub Actions
 
-Статический сайт-портфолио, который автоматически собирается и публикуется при каждом изменении в репозитории. В проекте настроены:
+Сервис оформления заказа из 4 независимых FastAPI-сервисов (`orders`, `inventory`, `payments`, `shipping`), у каждого своя база SQLite. Оркестратор проводит сагу `резерв товара → авторизация платежа → создание доставки` и при отказе на любом шаге запускает компенсирующие операции в обратном порядке.
 
-- генерация статических страниц с помощью Hugo;
-- оформление на теме PaperMod;
-- автоматическая сборка и публикация через GitHub Actions;
-- размещение сайта на GitHub Pages.
+- 25 автотестов: юнит-тесты сервисов и сквозные сценарии саги;
+- CI на GitHub Actions: pytest + Docker Compose smoke-тест всех 4 сценариев;
+- веб-панель наблюдения за заказами и журналом шагов, Swagger UI, презентация проекта.
+
+**Ссылки:**
+
+- Репозиторий: [github.com/sacha45454-png/saga-shop](https://github.com/sacha45454-png/saga-shop)
+
+## 2. gRPC-микросервисы: Recommendations и Marketplace
+
+**Стек:** Python, gRPC, Protobuf, FastAPI, `grpc.aio`, Docker Compose, pytest, GitHub Actions
+
+Два микросервиса, связанные через gRPC:
+
+- **Recommendations** — gRPC-сервис, возвращает книги по категории;
+- **Marketplace** — FastAPI-приложение с REST API, HTML-страницей и Swagger UI, которое обращается к Recommendations через асинхронный клиент `grpc.aio`.
+
+Настроены генерация стабов из `recommendations.proto`, контейнеризация обоих сервисов, модульные и интеграционные тесты, CI на Python 3.10–3.13.
+
+**Ссылки:**
+
+- Репозиторий: [github.com/sacha45454-png/grpc-microservices](https://github.com/sacha45454-png/grpc-microservices)
+
+## 3. URL Shortener на FastAPI и Redis
+
+**Стек:** Python 3.11, FastAPI, Pydantic, Redis (asyncio), uv, pytest, Docker Compose, GitHub Actions
+
+Асинхронный сервис сокращения ссылок: создание короткой ссылки (`POST /links`), поиск исходного URL (`GET /links/{code}`) и редирект `307` (`GET /{code}`). Соответствия хранятся в Redis под ключом `link:{code}`, запись атомарная (`SET NX`), коллизии кодов разрешаются суффиксами.
+
+- разделение на слои: HTTP-маршруты, репозиторий, Redis-клиент, схемы;
+- 8 тестов pytest, CI, воспроизводимое окружение через `uv.lock`.
+
+**Ссылки:**
+
+- Репозиторий: [github.com/sacha45454-png/redis-url-shortener](https://github.com/sacha45454-png/redis-url-shortener)
+
+## 4. openweather-client — Python-клиент OpenWeather API
+
+**Стек:** Python, requests, dataclasses, pytest, setuptools, GitHub Actions, TestPyPI
+
+Типизированный синхронный клиент и CLI для OpenWeather API (текущая погода и прогноз на 5 дней): модели данных, валидация параметров, собственная иерархия исключений, консольная команда `kozh-weather`.
+
+- 56 тестов, покрытие около 98%, CI для Python 3.9–3.13;
+- пакет оформлен по стандартам PyPI (`pyproject.toml`, MIT, CHANGELOG, CONTRIBUTING) и опубликован на TestPyPI.
+
+**Ссылки:**
+
+- Репозиторий: [github.com/sacha45454-png/openweather-client](https://github.com/sacha45454-png/openweather-client)
+- Пакет на TestPyPI: [test.pypi.org/project/kozh-openweather](https://test.pypi.org/project/kozh-openweather/)
+
+## 5. Портфолио на Hugo
+
+**Стек:** Hugo, тема PaperMod, GitHub Actions, GitHub Pages
+
+Статический сайт-портфолио, который автоматически собирается и публикуется на GitHub Pages при каждом push в `main`.
 
 **Ссылки:**
 
 - Репозиторий: [github.com/sacha45454-png/my-portfolio](https://github.com/sacha45454-png/my-portfolio)
 - Сайт: [sacha45454-png.github.io/my-portfolio](https://sacha45454-png.github.io/my-portfolio/)
-
-## 2. Серверное веб-приложение в Yandex Cloud
-
-**Стек:** Python, Node.js, Yandex Cloud Functions, API Gateway, MongoDB.
-
-Учебное серверное приложение, развёрнутое в Yandex Cloud. В нём реализованы отдельные маршруты для разных задач:
-
-- `/login` — возвращает идентификатор студента;
-- `/makeimage` — генерирует PNG-изображение заданного размера;
-- `/makecolor` — создаёт PNG заданного размера, полностью заполненный выбранным цветом;
-- `/zipper` — принимает файл и возвращает его gzip-архив;
-- `/insert` — добавляет запись пользователя в коллекцию MongoDB.
-
-**Демо:** [d5dsnvf6pg7mt898e4uk.ccx97b51.apigw.yandexcloud.net](https://d5dsnvf6pg7mt898e4uk.ccx97b51.apigw.yandexcloud.net/)
-
-## 3. Автоматическое развёртывание сайта
-
-В репозитории портфолио настроен workflow GitHub Actions `.github/workflows/hugo.yaml`. Он выполняет:
-
-1. получение исходников репозитория вместе с темой оформления;
-2. установку Hugo extended версии 0.171.2;
-3. сборку сайта командой `hugo --minify`;
-4. загрузку собранного сайта и публикацию на GitHub Pages.
-
-Благодаря этому сайт обновляется автоматически после каждого push в ветку `main`.
-
-## 4. Учебные задания по JavaScript и базам данных
-
-В рамках курсов также выполнены задания по:
-
-- базовым математическим операциям в JavaScript;
-- работе с DOM и браузерными событиями;
-- алгоритмам кодирования и работе со строками;
-- написанию SQL-запросов и операциям с данными в MongoDB;
-- созданию и документированию собственных веб-страниц.
 
 ---
 
